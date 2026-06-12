@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAVY請求データ</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#185FA5;--blue-lt:#E6F1FB;--blue-dk:#0C447C;
+  --green-lt:#EAF3DE;--green-dk:#3B6D11;
+  --amber-lt:#FAEEDA;--amber-dk:#854F0B;
+  --red-lt:#FCEBEB;--red-dk:#A32D2D;
+  --bg:#fff;--bg2:#f5f5f3;--text:#1a1a18;--text2:#6b6a65;
+  --border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.22);
+  --radius:8px;--radius-lg:12px
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#1c1c1a;--bg2:#252523;--text:#e8e6de;--text2:#888780;
+  --border:rgba(255,255,255,0.1);--border2:rgba(255,255,255,0.2)
+}}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;color:var(--text);background:var(--bg2)}
+.app{display:flex;height:100vh;overflow:hidden}
+/* sidebar */
+.sidebar{width:192px;flex-shrink:0;background:var(--bg2);border-right:0.5px solid var(--border);display:flex;flex-direction:column;padding:14px 10px}
+.logo{padding:2px 6px 14px;border-bottom:0.5px solid var(--border);margin-bottom:10px}
+.logo-name{font-size:15px;font-weight:600}
+.logo-sub{font-size:11px;color:var(--text2)}
+.nav{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:var(--radius);cursor:pointer;font-size:13px;color:var(--text2);margin-bottom:1px;border:0.5px solid transparent;transition:all .12s;user-select:none}
+.nav:hover{background:var(--bg)}
+.nav.on{background:var(--bg);color:var(--text);font-weight:500;border-color:var(--border)}
+.nav i{font-size:15px}
+.sidebar-footer{margin-top:auto;font-size:11px;color:var(--text2);padding:6px 8px}
+/* main */
+.main{flex:1;overflow-y:auto;padding:22px 24px}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.page-title{font-size:17px;font-weight:600}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.stat{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius);padding:12px 14px}
+.stat-label{font-size:11px;color:var(--text2);margin-bottom:5px}
+.stat-val{font-size:19px;font-weight:600}
+/* table */
+.tbl-wrap{border:0.5px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{background:var(--bg2);padding:9px 11px;text-align:left;font-size:11px;font-weight:600;color:var(--text2);border-bottom:0.5px solid var(--border)}
+td{padding:9px 11px;font-size:13px;border-bottom:0.5px solid var(--border);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg2)}
+/* badge */
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:600}
+.b-ok{background:var(--green-lt);color:var(--green-dk)}
+.b-warn{background:var(--amber-lt);color:var(--amber-dk)}
+.b-info{background:var(--blue-lt);color:var(--blue-dk)}
+.b-err{background:var(--red-lt);color:var(--red-dk)}
+/* buttons */
+button{font-family:inherit;cursor:pointer;border-radius:var(--radius);font-size:13px;transition:background .12s;display:inline-flex;align-items:center;gap:5px}
+.btn{padding:6px 12px;background:var(--bg);border:0.5px solid var(--border2);color:var(--text)}
+.btn:hover{background:var(--bg2)}
+.btn-primary{background:var(--blue);border:0.5px solid var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-dk)}
+.btn-danger{background:var(--red-lt);border:0.5px solid var(--red-dk);color:var(--red-dk)}
+.btn-sm{padding:4px 8px;font-size:12px}
+.btn-icon{padding:4px 6px;font-size:12px}
+/* info bar */
+.info-bar{background:var(--amber-lt);border:0.5px solid #FAC775;border-radius:var(--radius);padding:9px 12px;font-size:12px;color:#633806;margin-bottom:14px}
+/* form */
+input,select,textarea{font-family:inherit;width:100%;padding:7px 10px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg);color:var(--text);font-size:13px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 2px rgba(24,95,165,.15)}
+textarea{resize:vertical;min-height:62px}
+.flabel{display:block;font-size:11px;color:var(--text2);margin-bottom:3px;font-weight:600}
+.frow{display:flex;gap:10px;flex-wrap:wrap}
+.frow>.fg{flex:1;min-width:140px;margin-bottom:10px}
+.fg{margin-bottom:10px}
+.section-box{border:0.5px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:12px}
+.section-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.section-hd span{font-size:12px;font-weight:600;color:var(--text2)}
+.col-hd{font-size:11px;color:var(--text2)}
+.total-row{display:flex;justify-content:flex-end;gap:18px;padding-top:8px;border-top:0.5px solid var(--border);margin-top:6px;font-size:13px;align-items:baseline}
+.mono{font-family:"SF Mono","Fira Mono",monospace;font-size:12px}
+/* overlay */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.42);z-index:100;align-items:flex-start;justify-content:center;padding:20px 12px;overflow-y:auto}
+.overlay.open{display:flex}
+.modal{background:var(--bg);border-radius:var(--radius-lg);border:0.5px solid var(--border);width:100%;max-width:580px;margin:auto}
+.modal.wide{max-width:660px}
+.modal-hd{padding:15px 18px 12px;border-bottom:0.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--bg);z-index:1;border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+.modal-hd h3{font-size:14px;font-weight:600}
+.modal-body{padding:18px}
+.modal-ft{padding:12px 18px;border-top:0.5px solid var(--border);display:flex;gap:8px;justify-content:flex-end}
+/* preview */
+.preview-box{background:#fff;border-radius:var(--radius);padding:18px;font-size:13px;line-height:1.75;color:#1a1a18}
+.inv-title{font-size:22px;font-weight:700;color:var(--blue);letter-spacing:4px;margin-bottom:2px}
+.inv-table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}
+.inv-table th{background:var(--blue-lt);padding:5px 9px;color:var(--blue-dk);font-size:11px;font-weight:600;text-align:left}
+.inv-table td{padding:5px 9px;border-bottom:0.5px solid #B5D4F4}
+.total-box{background:var(--blue-lt);border-radius:var(--radius);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;margin:10px 0}
+/* toast */
+.toast{position:fixed;top:14px;right:14px;z-index:999;padding:10px 16px;border-radius:var(--radius);font-size:13px;font-weight:600;border:0.5px solid;pointer-events:none;opacity:0;transition:opacity .2s;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.toast.show{opacity:1}
+.toast.ok{background:var(--green-lt);color:var(--green-dk);border-color:#C0DD97}
+.toast.err{background:var(--red-lt);color:var(--red-dk);border-color:#F7C1C1}
+/* loader */
+.loader{display:flex;align-items:center;justify-content:center;padding:40px;gap:10px;color:var(--text2)}
+.spinner{width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* search */
+.search-row{display:flex;gap:8px;margin-bottom:12px}
+.search-row input{flex:1}
+.search-row select{width:110px}
+/* cast detail */
+.cast-grid{display:grid;grid-template-columns:1fr 96px 96px 96px;gap:8px;font-size:13px;padding:7px 0;border-top:0.5px solid var(--border);align-items:center}
+/* month tabs */
+.mtabs{display:flex;gap:0;flex-wrap:wrap;margin-bottom:0;border-bottom:2px solid var(--blue)}
+.mtab{padding:7px 16px;font-size:13px;cursor:pointer;border:0.5px solid var(--border);border-bottom:none;background:var(--bg2);color:var(--text2);border-radius:var(--radius) var(--radius) 0 0;margin-right:3px;transition:all .12s;white-space:nowrap}
+.mtab:hover{background:var(--bg);color:var(--text)}
+.mtab.on{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:500}
+.mtab-new{padding:7px 12px;font-size:12px;cursor:pointer;border:0.5px solid var(--blue);background:var(--bg);color:var(--blue);border-radius:var(--radius) var(--radius) 0 0;margin-right:3px;transition:all .12s;white-space:nowrap}
+.mtab-new:hover{background:var(--blue-lt)}
+/* month group */
+.month-group{margin-bottom:20px}
+.month-hd{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius) var(--radius) 0 0;cursor:pointer;user-select:none}
+.month-hd-left{display:flex;align-items:center;gap:10px}
+.month-label{font-size:13px;font-weight:600}
+.month-summary{font-size:12px;color:var(--text2);display:flex;gap:12px}
+.month-chevron{font-size:14px;color:var(--text2);transition:transform .2s}
+.month-chevron.collapsed{transform:rotate(-90deg)}
+.month-body{border:0.5px solid var(--border);border-top:none;border-radius:0 0 var(--radius) var(--radius);overflow:hidden}
+.month-body.collapsed{display:none}
+/* config panel */
+.config-box{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:20px;max-width:480px;margin:60px auto}
+.config-box h2{font-size:16px;font-weight:600;margin-bottom:6px}
+.config-box p{font-size:13px;color:var(--text2);margin-bottom:16px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- GAS URL 未設定時の設定画面 -->
+<div id="config-screen" style="display:none;padding:24px">
+  <div class="config-box">
+    <h2><i class="ti ti-settings"></i> 初回設定</h2>
+    <p>Google Apps Script のデプロイURLを入力してください。<br>セットアップ手順書の「手順4」で取得したURLを貼り付けます。</p>
+    <div class="fg">
+      <label class="flabel">Apps Script デプロイURL</label>
+      <input type="text" id="gas-url-input" placeholder="https://script.google.com/macros/s/...">
+    </div>
+    <button class="btn btn-primary" onclick="saveGasUrl()" style="width:100%;justify-content:center;padding:10px">
+      <i class="ti ti-check"></i> 保存して開始
+    </button>
+  </div>
+</div>
+
+<!-- メインアプリ -->
+<div class="app" id="main-app" style="display:none">
+  <div class="sidebar">
+    <div class="logo"><div class="logo-name">NAVY請求データ</div><div class="logo-sub">請求書管理システム</div></div>
+    <div class="nav on" id="nav-dash" onclick="goTab('dash',this)"><i class="ti ti-layout-dashboard"></i>ダッシュボード</div>
+    <div class="nav" id="nav-inv"  onclick="goTab('inv',this)"><i class="ti ti-file-invoice"></i>請求書</div>
+    <div class="nav" id="nav-pay"  onclick="goTab('pay',this)"><i class="ti ti-credit-card"></i>キャスト支払い</div>
+    <div class="nav" id="nav-wh"   onclick="goTab('wh',this)"><i class="ti ti-receipt-tax"></i>源泉徴収</div>
+    <div class="sidebar-footer">
+      <div id="today-lbl"></div>
+      <div style="margin-top:4px"><button class="btn btn-sm" onclick="loadData()" style="width:100%;justify-content:center"><i class="ti ti-refresh"></i> 更新</button></div>
+      <div style="margin-top:4px"><button class="btn btn-sm" onclick="resetUrl()" style="width:100%;justify-content:center;font-size:11px;color:var(--text2)">URL変更</button></div>
+    </div>
+  </div>
+  <div class="main" id="main-content">
+    <div class="loader"><div class="spinner"></div>読み込み中...</div>
+  </div>
+</div>
+
+<!-- フォームオーバーレイ -->
+<div class="overlay" id="ov-form" onclick="if(event.target===this)closeOv('ov-form')">
+  <div class="modal">
+    <div class="modal-hd"><h3 id="form-title">新規請求書</h3><button class="btn btn-sm btn-icon" onclick="closeOv('ov-form')"><i class="ti ti-x"></i></button></div>
+    <div class="modal-body" id="form-body"></div>
+    <div class="modal-ft">
+      <button class="btn" onclick="closeOv('ov-form')">キャンセル</button>
+      <button class="btn btn-primary" onclick="submitInv()"><i class="ti ti-check"></i> 保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- プレビューオーバーレイ -->
+<div class="overlay" id="ov-preview" onclick="if(event.target===this)closeOv('ov-preview')">
+  <div class="modal wide">
+    <div class="modal-hd"><h3 id="preview-ttl">請求書プレビュー</h3><button class="btn btn-sm btn-icon" onclick="closeOv('ov-preview')"><i class="ti ti-x"></i></button></div>
+    <div class="modal-body" id="preview-body"></div>
+    <div class="modal-ft" id="preview-ft"><button class="btn" onclick="closeOv('ov-preview')">閉じる</button></div>
+  </div>
+</div>
+
+<!-- キャスト明細オーバーレイ -->
+<div class="overlay" id="ov-cast" onclick="if(event.target===this)closeOv('ov-cast')">
+  <div class="modal">
+    <div class="modal-hd"><h3>キャスト支払い明細</h3><button class="btn btn-sm btn-icon" onclick="closeOv('ov-cast')"><i class="ti ti-x"></i></button></div>
+    <div class="modal-body" id="cast-body"></div>
+    <div class="modal-ft" id="cast-ft"><button class="btn" onclick="closeOv('ov-cast')">閉じる</button></div>
+  </div>
+</div>
+
+<script>
+// ───────────────────────────────────────────────────────
+//  設定・状態
+// ───────────────────────────────────────────────────────
+const GAS_URL_KEY = "talent_billing_gas_url";
+let GAS_URL = localStorage.getItem(GAS_URL_KEY) || "";
+let invoices = [];
+let currentTab = "dash";
+let selectedInvMonth = ""; // 請求書タブで選択中の月キー
+let editNo = null;
+let formItems = [];
+let formCasts = [];      // キャスト原価リスト [{name, fee}]
+let formCastNames = [];  // 出演キャスト名リスト（原価と連動）
+
+const fmt = n => "¥" + Math.round(n).toLocaleString("ja-JP");
+const wh  = fee => fee > 1000000 ? Math.floor(fee * 0.2042) : Math.floor(fee * 0.1021);
+const today = new Date();
+
+document.getElementById("today-lbl").textContent =
+  today.toLocaleDateString("ja-JP",{year:"numeric",month:"long",day:"numeric"});
+
+// ───────────────────────────────────────────────────────
+//  初期化
+// ───────────────────────────────────────────────────────
+function init() {
+  if (!GAS_URL) {
+    document.getElementById("config-screen").style.display = "";
+  } else {
+    document.getElementById("main-app").style.display = "";
+    loadData();
+  }
+}
+
+function saveGasUrl() {
+  const v = document.getElementById("gas-url-input").value.trim();
+  if (!v.startsWith("https://")) { toast("正しいURLを入力してください","err"); return; }
+  localStorage.setItem(GAS_URL_KEY, v);
+  GAS_URL = v;
+  document.getElementById("config-screen").style.display = "none";
+  document.getElementById("main-app").style.display = "";
+  loadData();
+}
+
+function resetUrl() {
+  localStorage.removeItem(GAS_URL_KEY);
+  location.reload();
+}
+
+// ───────────────────────────────────────────────────────
+//  API通信
+// ───────────────────────────────────────────────────────
+async function api(action, data={}) {
+  const url = GAS_URL + "?action=" + action;
+  // Object.assignで明示的にマージ（falseなどfalsyな値も正しく含まれる）
+  const payload = Object.assign({ action }, data);
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  return res.json();
+}
+
+async function loadData() {
+  setContent('<div class="loader"><div class="spinner"></div>読み込み中...</div>');
+  try {
+    const r = await api("getAll");
+    if (!r.ok) throw new Error(r.error);
+    invoices = r.data || [];
+    renderTab(currentTab);
+  } catch(e) {
+    setContent(`<div style="padding:40px;text-align:center;color:var(--red-dk)">
+      <i class="ti ti-alert-circle" style="font-size:32px"></i>
+      <p style="margin-top:8px">接続エラー：${e.message}</p>
+      <p style="font-size:12px;color:var(--text2);margin-top:6px">URLが正しいか確認してください</p>
+      <button class="btn btn-primary" onclick="loadData()" style="margin-top:14px"><i class="ti ti-refresh"></i> 再試行</button>
+    </div>`);
+  }
+}
+
+// ───────────────────────────────────────────────────────
+//  ナビ・タブ
+// ───────────────────────────────────────────────────────
+function goTab(t, el) {
+  currentTab = t;
+  document.querySelectorAll(".nav").forEach(n => n.classList.remove("on"));
+  el.classList.add("on");
+  renderTab(t);
+}
+
+function setContent(html) {
+  document.getElementById("main-content").innerHTML = html;
+}
+
+function renderTab(t) {
+  if (t==="dash") renderDash();
+  if (t==="inv")  renderInv();
+  if (t==="pay")  renderPay();
+  if (t==="wh")   renderWH();
+}
+
+// ───────────────────────────────────────────────────────
+//  ダッシュボード（売上管理表）
+// ───────────────────────────────────────────────────────
+let selectedDashMonth = "";
+
+function selectDashMonth(key) {
+  selectedDashMonth = key;
+  renderDash();
+}
+
+function renderDash() {
+  // 月グループ化
+  const groups = {};
+  invoices.forEach(inv => {
+    const key = invMonthKey(inv);
+    if (!groups[key]) groups[key] = { label: invMonth(inv), items: [] };
+    groups[key].items.push(inv);
+  });
+  const sortedKeys = Object.keys(groups).sort((a,b) => b.localeCompare(a));
+
+  // 選択月の初期化
+  if (!selectedDashMonth || !groups[selectedDashMonth]) {
+    const thisYM = today.getFullYear() + String(today.getMonth()+1).padStart(2,"0");
+    selectedDashMonth = groups[thisYM] ? thisYM : (sortedKeys[0] || thisYM);
+  }
+
+  // 全体サマリー
+  const allTotal = invoices.reduce((a,i)=>a+i.total,0);
+  const allPaid  = invoices.filter(i=>i.paid).reduce((a,i)=>a+i.total,0);
+  const allCost  = invoices.reduce((a,i)=>a+i.castFees.reduce((b,c)=>b+c.fee,0),0);
+  const allProfit= allTotal - allCost;
+
+  // 月タブ
+  const tabsHtml = sortedKeys.length === 0 ? "" : `
+    <div class="mtabs" style="margin-bottom:0">
+      ${sortedKeys.map(key=>{
+        const grp = groups[key];
+        const mTotal = grp.items.reduce((a,i)=>a+i.total,0);
+        return `<div class="mtab ${key===selectedDashMonth?"on":""}" onclick="selectDashMonth('${key}')">${grp.label}</div>`;
+      }).join("")}
+    </div>`;
+
+  // 選択月の案件
+  const selItems = (groups[selectedDashMonth]?.items || []);
+  const mSales   = selItems.reduce((a,i)=>a+i.total,0);
+  const mCost    = selItems.reduce((a,i)=>a+i.castFees.reduce((b,c)=>b+c.fee,0),0);
+  const mProfit  = mSales - mCost;
+  const mProfitRate = mSales > 0 ? (mProfit/mSales*100).toFixed(1) : "0.0";
+
+  // 行番号（月内連番: 月キー-1, 月キー-2...）
+  const mKey2 = selectedDashMonth;
+  const mNum  = mKey2.slice(4,6); // 月の数字部分
+
+  const tableRows = selItems.map((inv, idx) => {
+    const castCost = inv.castFees.reduce((a,c)=>a+c.fee, 0);
+    const profit   = inv.total - castCost;
+    const profitRate = inv.total > 0 ? (profit/inv.total*100).toFixed(1) : "―";
+    const castNames = inv.castFees.map(c=>c.name).filter(Boolean).join("、") || inv.cast || "―";
+    const rowNo = parseInt(mNum) + "-" + (idx+1);
+    const dueDateClass = inv.due && !inv.paid ? (() => {
+      const dueDate = new Date(inv.due);
+      const diffDays = (dueDate - today) / 86400000;
+      return diffDays < 0 ? "color:#A32D2D;font-weight:600" : diffDays <= 7 ? "color:#854F0B;font-weight:600" : "";
+    })() : "";
+
+    return `<tr>
+      <td style="font-size:11px;color:var(--text2)">${rowNo}</td>
+      <td style="font-size:12px;max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(inv.subject)}">${inv.subject}</td>
+      <td style="font-size:12px">${inv.staff||"―"}</td>
+      <td style="font-size:12px;max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(inv.client)}">${inv.client}</td>
+      <td style="font-size:12px;max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(castNames)}">${castNames}</td>
+      <td style="text-align:right;font-size:12px">${fmt(inv.total)}</td>
+      <td style="text-align:right;font-size:12px">${castCost ? fmt(castCost) : "―"}</td>
+      <td style="text-align:right;font-size:12px;${profit>0?"color:#3B6D11":"color:#A32D2D"}">${castCost ? fmt(profit) : "―"}</td>
+      <td style="text-align:right;font-size:12px">${castCost ? profitRate+"%" : "―"}</td>
+      <td style="font-size:12px">${inv.eventDate ? fmtDateSimple(inv.eventDate) : "―"}</td>
+      <td style="font-size:12px;${dueDateClass}">${inv.due ? fmtDateSimple(inv.due) : "―"}</td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="11" style="text-align:center;color:var(--text2);padding:20px">案件がありません</td></tr>`;
+
+  // 月合計行
+  const totalRow = selItems.length > 0 ? `
+    <tr style="background:var(--bg2);font-weight:600;border-top:2px solid var(--border)">
+      <td colspan="5" style="padding:8px 11px;font-size:12px">合　計（${selItems.length}件）</td>
+      <td style="text-align:right;font-size:12px;padding:8px 11px">${fmt(mSales)}</td>
+      <td style="text-align:right;font-size:12px;padding:8px 11px">${fmt(mCost)}</td>
+      <td style="text-align:right;font-size:12px;padding:8px 11px;${mProfit>=0?"color:#3B6D11":"color:#A32D2D"}">${fmt(mProfit)}</td>
+      <td style="text-align:right;font-size:12px;padding:8px 11px">${mProfitRate}%</td>
+      <td colspan="2" style="padding:8px 11px"></td>
+    </tr>` : "";
+
+  setContent(`
+    <div class="ph">
+      <div class="page-title">ダッシュボード</div>
+      <button class="btn btn-primary" onclick="openForm(null,thisMonthKey())"><i class="ti ti-plus"></i> 新規請求書</button>
+    </div>
+
+    <!-- 全体サマリー -->
+    <div class="stats" style="grid-template-columns:repeat(4,1fr);margin-bottom:16px">
+      ${statCard("売上総額",fmt(allTotal),"var(--blue)")}
+      ${statCard("原価総額",fmt(allCost),"#854F0B")}
+      ${statCard("利益総額",fmt(allProfit),allProfit>=0?"#3B6D11":"#A32D2D")}
+      ${statCard("入金済み",fmt(allPaid),"var(--text)")}
+    </div>
+
+    <!-- 月別売上管理表 -->
+    ${tabsHtml}
+    <div class="tbl-wrap" style="${sortedKeys.length>0?"border-top:none;border-radius:0 0 var(--radius-lg) var(--radius-lg)":""}">
+
+      <!-- 月サマリーバー -->
+      ${selItems.length > 0 ? `
+      <div style="display:flex;gap:20px;padding:8px 14px;background:var(--bg2);border-bottom:0.5px solid var(--border);font-size:12px;flex-wrap:wrap">
+        <span>売上 <strong style="color:var(--blue)">${fmt(mSales)}</strong></span>
+        <span>原価 <strong style="color:#854F0B">${fmt(mCost)}</strong></span>
+        <span>利益 <strong style="${mProfit>=0?"color:#3B6D11":"color:#A32D2D"}">${fmt(mProfit)}</strong></span>
+        <span>利益率 <strong>${mProfitRate}%</strong></span>
+        <span style="color:var(--text2)">${selItems.length}件</span>
+      </div>` : ""}
+
+      <table style="width:100%;border-collapse:collapse;table-layout:fixed">
+        <colgroup>
+          <col style="width:52px">
+          <col style="width:auto">
+          <col style="width:72px">
+          <col style="width:100px">
+          <col style="width:100px">
+          <col style="width:88px">
+          <col style="width:88px">
+          <col style="width:88px">
+          <col style="width:60px">
+          <col style="width:60px">
+          <col style="width:60px">
+        </colgroup>
+        <thead>
+          <tr style="background:var(--bg2)">
+            <th style="padding:8px 8px;text-align:left;font-size:11px;font-weight:600;color:var(--text2);border-bottom:0.5px solid var(--border)">案件No</th>
+            <th style="padding:8px 8px;text-align:left;font-size:11px;font-weight:600;color:var(--text2);border-bottom:0.5px solid var(--border)">プロジェクト名</th>
+            <th style="padding:8px 8px;text-align:left;font-size:11px;font-weight:600;color:var(--text2);border-bottom:0.5px solid var(--border)">担当</th>
+            <th style="padding:8px 8px;text-align:left;font-size:11px;font-weight:600;color:var(--text2);border-bottom:0.5px solid var(--border)">請求先</th>
+            <th style="padding:8px 8px;text-align:left;font-size:11px;font-weight:600;color:var(--text2);border-bottom:0.5px solid var(--border)">キャスト</th>
+            <th style="padding:8px 8px;text-align:right;font-size:11px;font-weight:600;color:var(--text2);border-bottom:0.5px solid var(--border)">売上</th>
+            <th style="padding:8px 8px;text-align:right;font-size:11px;font-weight:600;color:var(--text2);border-bottom:0.5px solid var(--border)">キャスト支払</th>
+            <th style="padding:8px 8px;text-align:right;font-size:11px;font-weight:600;color:var(--text2);border-bottom:0.5px solid var(--border)">利益</th>
+            <th style="padding:8px 8px;text-align:right;font-size:11px;font-weight:600;color:var(--text2);border-bottom:0.5px solid var(--border)">利益率</th>
+            <th style="padding:8px 8px;text-align:left;font-size:11px;font-weight:600;color:var(--text2);border-bottom:0.5px solid var(--border)">実施日</th>
+            <th style="padding:8px 8px;text-align:left;font-size:11px;font-weight:600;color:var(--text2);border-bottom:0.5px solid var(--border)">支払日</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${tableRows}
+        </tbody>
+        <tfoot>${totalRow}</tfoot>
+      </table>
+    </div>`);
+}
+
+// ───────────────────────────────────────────────────────
+//  月グループ開閉
+// ───────────────────────────────────────────────────────
+function toggleMonth(key) {
+  const body = document.getElementById("mbody-"+key);
+  const chev = document.getElementById("chev-"+key);
+  if (!body) return;
+  body.classList.toggle("collapsed");
+  chev.classList.toggle("collapsed");
+}
+
+// ───────────────────────────────────────────────────────
+//  請求書一覧（月別グループ）
+// ───────────────────────────────────────────────────────
+function invMonth(inv) {
+  // 請求日ベースで月を判定
+  if (inv.date) return inv.date.slice(0,4) + "年" + parseInt(inv.date.slice(5,7)) + "月";
+  const m = inv.no.match(/INV(\d{4})(\d{2})-/);
+  if (m) return m[1] + "年" + parseInt(m[2]) + "月";
+  return "日付なし";
+}
+function invMonthKey(inv) {
+  // 請求日ベースで月キーを生成
+  if (inv.date) return inv.date.slice(0,4) + inv.date.slice(5,7);
+  const m = inv.no.match(/INV(\d{4})(\d{2})-/);
+  if (m) return m[1] + m[2];
+  return "000000";
+}
+
+function selectInvMonth(key) {
+  selectedInvMonth = key;
+  renderInv();
+}
+
+function renderInv() {
+  const q = (document.getElementById("inv-q")||{value:""}).value.toLowerCase();
+  const f = (document.getElementById("inv-f")||{value:""}).value;
+
+  // 請求日ベースで月グループ化（新しい月が左）
+  const groups = {};
+  invoices.forEach(inv => {
+    const key = invMonthKey(inv);
+    if (!groups[key]) groups[key] = { label: invMonth(inv), items: [] };
+    groups[key].items.push(inv);
+  });
+  const sortedKeys = Object.keys(groups).sort((a,b) => b.localeCompare(a));
+
+  // 選択月が未設定 or 存在しない月なら最新月を選択
+  if (!selectedInvMonth || !groups[selectedInvMonth]) {
+    selectedInvMonth = sortedKeys[0] || thisMonthKey();
+  }
+
+  const colgroup = `<colgroup><col style="width:148px"><col style="width:118px"><col><col style="width:92px"><col style="width:90px"><col style="width:72px"><col style="width:120px"></colgroup>`;
+  const thead = `<tr><th>請求番号</th><th>クライアント</th><th>件名</th><th style="text-align:right">税込金額</th><th>支払期日</th><th>状態</th><th>操作</th></tr>`;
+
+  // 月タブ HTML
+  const tabsHtml = `<div class="mtabs">
+    ${sortedKeys.map(key => {
+      const grp = groups[key];
+      const unpaid = grp.items.filter(i=>!i.paid).length;
+      return `<div class="mtab ${key===selectedInvMonth?'on':''}" onclick="selectInvMonth('${key}')">${grp.label}${unpaid>0?` <span style="font-size:10px;opacity:0.85">(未${unpaid})</span>`:''}`;
+    }).join('</div>')}
+    </div>
+    <div class="mtab-new" onclick="openForm(null,'${selectedInvMonth}')"><i class="ti ti-plus"></i> この月で新規作成</div>
+  </div>`;
+
+  // 選択月の案件一覧
+  const selGrp = groups[selectedInvMonth];
+  let bodyHtml = "";
+  if (!selGrp || selGrp.items.length === 0) {
+    bodyHtml = `<div class="tbl-wrap" style="border-top:none;border-radius:0 0 var(--radius-lg) var(--radius-lg)"><table>${colgroup}<thead>${thead}</thead><tbody>${emptyRow(7,"この月の請求書はありません")}</tbody></table></div>`;
+  } else {
+    const list = selGrp.items.filter(inv => {
+      if(q && !inv.client.toLowerCase().includes(q) && !inv.subject.toLowerCase().includes(q) && !inv.no.toLowerCase().includes(q)) return false;
+      if(f==="paid" && !inv.paid) return false;
+      if(f==="unpaid" && inv.paid) return false;
+      return true;
+    });
+    const total = selGrp.items.reduce((a,i)=>a+i.total,0);
+    const paidCount = selGrp.items.filter(i=>i.paid).length;
+    const rows = list.map(inv=>`<tr>
+      <td><span class="mono">${inv.no}</span></td>
+      <td>${inv.client}</td><td>${inv.subject}</td>
+      <td style="text-align:right">${fmt(inv.total)}</td>
+      <td>${inv.due?fmtDateSimple(inv.due):"―"}</td>
+      <td>${inv.paid?'<span class="badge b-ok">入金済</span>':'<span class="badge b-warn">未入金</span>'}</td>
+      <td style="white-space:nowrap">
+        <button class="btn btn-sm btn-icon" onclick="openPreview('${inv.no}')" title="プレビュー"><i class="ti ti-eye"></i></button>
+        <button class="btn btn-sm btn-icon" onclick="openForm('${inv.no}')" title="編集"><i class="ti ti-edit"></i></button>
+        ${!inv.paid?`<button class="btn btn-sm btn-icon" onclick="doMarkPaid('${inv.no}')" title="入金確認"><i class="ti ti-check"></i></button>`:`<button class="btn btn-sm btn-icon" onclick="doUnmarkPaid('${inv.no}')" title="未入金に戻す" style="color:#854F0B"><i class="ti ti-rotate-left"></i></button>`}
+        <button class="btn btn-sm btn-icon" onclick="doSaveInvoicePdf('${inv.no}')" title="請求書をDriveに保存"><i class="ti ti-brand-google-drive"></i></button>
+        <button class="btn btn-sm btn-icon btn-danger" onclick="doDelete('${inv.no}')" title="削除"><i class="ti ti-trash"></i></button>
+      </td>
+    </tr>`).join("") || emptyRow(7,"条件に一致する請求書がありません");
+    bodyHtml = `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg2);border:0.5px solid var(--border);border-top:none;font-size:12px;color:var(--text2)">
+        <span>${selGrp.items.length}件　合計 ${fmt(total)}　入金済 ${paidCount}/${selGrp.items.length}件</span>
+        <div style="display:flex;gap:8px">
+          <input id="inv-q" placeholder="検索" oninput="renderInv()" style="padding:4px 8px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg);color:var(--text);font-size:12px;width:140px">
+          <select id="inv-f" onchange="renderInv()" style="padding:4px 8px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg);color:var(--text);font-size:12px">
+            <option value="">すべて</option><option value="unpaid">未入金</option><option value="paid">入金済</option>
+          </select>
+        </div>
+      </div>
+      <div class="tbl-wrap" style="border-top:none;border-radius:0 0 var(--radius-lg) var(--radius-lg)"><table>${colgroup}<thead>${thead}</thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  setContent(`
+    <div class="ph"><div class="page-title">請求書一覧</div>
+      <button class="btn btn-primary" onclick="openForm(null,thisMonthKey())"><i class="ti ti-plus"></i> 新規作成</button></div>
+    ${tabsHtml}
+    ${bodyHtml}`);
+}
+
+// 一覧表示用の短い日付フォーマット
+function fmtDateSimple(s){
+  if(!s) return "―";
+  const d = new Date(s);
+  if(isNaN(d)) return s;
+  return (d.getMonth()+1)+"月"+d.getDate()+"日";
+}
+
+// ───────────────────────────────────────────────────────
+//  キャスト支払い（月別グループ）
+// ───────────────────────────────────────────────────────
+function renderPay() {
+  // 月別グループ化
+  const groups = {};
+  invoices.forEach(inv => {
+    const key = invMonthKey(inv);
+    if (!groups[key]) groups[key] = { label: invMonth(inv), items: [] };
+    groups[key].items.push(inv);
+  });
+  const sortedKeys = Object.keys(groups).sort((a,b) => b.localeCompare(a));
+
+  const colgroup = `<colgroup><col style="width:128px"><col><col style="width:110px"><col style="width:118px"><col style="width:92px"><col style="width:158px"></colgroup>`;
+  const thead = `<tr><th>請求番号</th><th>件名</th><th>クライアント</th><th>キャスト</th><th style="text-align:right">支払合計</th><th>状態</th></tr>`;
+
+  let groupsHtml = "";
+  if (sortedKeys.length === 0) {
+    groupsHtml = `<div class="tbl-wrap"><table>${colgroup}<thead>${thead}</thead><tbody>${emptyRow(6)}</tbody></table></div>`;
+  } else {
+    sortedKeys.forEach(key => {
+      const grp = groups[key];
+      const payableCount = grp.items.filter(i=>i.paid&&!i.castPaid).length;
+      const paidCount    = grp.items.filter(i=>i.castPaid).length;
+      const rows = grp.items.map(inv => {
+        const totalFee = inv.castFees.reduce((a,c)=>a+c.fee,0);
+        const names    = inv.castFees.map(c=>c.name).join("、")||inv.cast||"―";
+        const status   = inv.paid
+          ? (inv.castPaid ? '<span class="badge b-ok">支払済</span>' : '<span class="badge b-info">支払可能</span>')
+          : '<span class="badge b-warn">未入金</span>';
+        const btn = inv.paid
+          ? `<button class="btn btn-sm ${inv.castPaid?"":"btn-primary"}" onclick="openCast('${inv.no}')" style="margin-left:6px">${inv.castPaid?"明細表示":"明細確認・支払"}</button>`
+          : "";
+        return `<tr>
+          <td><span class="mono">${inv.no}</span></td><td>${inv.subject}</td><td>${inv.client}</td>
+          <td>${names}</td><td style="text-align:right">${totalFee?fmt(totalFee):"―"}</td>
+          <td style="white-space:normal">${status}${btn}</td>
+        </tr>`;
+      }).join("");
+      groupsHtml += `
+        <div class="month-group">
+          <div class="month-hd" onclick="toggleMonth('pay-${key}')">
+            <div class="month-hd-left">
+              <span class="month-label">${grp.label}</span>
+              <span class="month-summary">
+                <span>${grp.items.length}件</span>
+                ${payableCount>0?`<span style="color:#185FA5">支払待ち ${payableCount}件</span>`:""}
+                <span>支払済 ${paidCount}/${grp.items.length}</span>
+              </span>
+            </div>
+            <i class="ti ti-chevron-down month-chevron" id="chev-pay-${key}"></i>
+          </div>
+          <div class="month-body" id="mbody-pay-${key}">
+            <table>${colgroup}<thead>${thead}</thead><tbody>${rows}</tbody></table>
+          </div>
+        </div>`;
+    });
+  }
+
+  setContent(`
+    <div class="ph"><div class="page-title">キャスト支払い明細</div></div>
+    <div class="info-bar"><i class="ti ti-info-circle"></i> 入金確認済みの案件のみ支払い処理が可能です。源泉徴収は報酬額の10.21%（100万円超は20.42%）で自動計算されます。</div>
+    ${groupsHtml}`);
+}
+
+// ───────────────────────────────────────────────────────
+//  源泉徴収（月別タブ）
+// ───────────────────────────────────────────────────────
+let selectedWhMonth = "";
+
+function selectWhMonth(key) {
+  selectedWhMonth = key;
+  renderWH();
+}
+
+function renderWH() {
+  // 支払済みの案件を月別にグループ化（入金月＝請求日の月）
+  const groups = {};
+  invoices.filter(i=>i.castPaid).forEach(inv => {
+    const key = invMonthKey(inv);
+    if (!groups[key]) groups[key] = { label: invMonth(inv), items: [] };
+    groups[key].items.push(inv);
+  });
+  const sortedKeys = Object.keys(groups).sort((a,b) => b.localeCompare(a));
+
+  // 全体集計
+  const allCasts = [];
+  invoices.filter(i=>i.castPaid).forEach(inv=>inv.castFees.forEach(c=>allCasts.push({...c,no:inv.no,date:inv.eventDate,monthKey:invMonthKey(inv)})));
+  const totFee = allCasts.reduce((a,c)=>a+c.fee,0);
+  const totWH  = allCasts.reduce((a,c)=>a+c.wh,0);
+
+  if (!selectedWhMonth || !groups[selectedWhMonth]) {
+    selectedWhMonth = sortedKeys[0] || "";
+  }
+
+  // 月タブHTML
+  const tabsHtml = sortedKeys.length === 0 ? "" : `
+    <div class="mtabs">
+      <div class="mtab ${selectedWhMonth==="all"?"on":""}" onclick="selectWhMonth('all')">全期間</div>
+      ${sortedKeys.map(key=>`<div class="mtab ${key===selectedWhMonth?"on":""}" onclick="selectWhMonth('${key}')">${groups[key].label}</div>`).join("")}
+    </div>`;
+
+  // 表示対象
+  const displayCasts = selectedWhMonth === "all"
+    ? allCasts
+    : allCasts.filter(c => c.monthKey === selectedWhMonth);
+
+  const dispFee = displayCasts.reduce((a,c)=>a+c.fee,0);
+  const dispWH  = displayCasts.reduce((a,c)=>a+c.wh,0);
+
+  const rows = displayCasts.map(c=>`<tr>
+    <td><span class="mono">${c.no}</span></td><td>${c.name}</td><td>${c.date||"―"}</td>
+    <td style="text-align:right">${fmt(c.fee)}</td>
+    <td style="text-align:right;color:#A32D2D">${fmt(c.wh)}</td>
+    <td style="text-align:right">${fmt(c.fee-c.wh)}</td>
+  </tr>`).join("") || `<tr><td colspan="6" style="text-align:center;color:var(--text2);padding:24px">支払済みのキャストがいません</td></tr>`;
+
+  const csvLabel = selectedWhMonth === "all" ? "全期間" : (groups[selectedWhMonth]?.label || "");
+
+  setContent(`
+    <div class="ph"><div class="page-title">源泉徴収リスト</div>
+      <button class="btn" onclick="exportCSV('${selectedWhMonth}')"><i class="ti ti-download"></i> ${csvLabel} CSV出力</button></div>
+    <div class="stats" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px">
+      ${statCard("対象キャスト数",displayCasts.length+"名","var(--blue)")}
+      ${statCard("報酬総額",fmt(dispFee),"var(--text)")}
+      ${statCard("源泉徴収合計",fmt(dispWH),"#A32D2D")}
+    </div>
+    ${tabsHtml}
+    <div class="tbl-wrap" style="${sortedKeys.length>0?"border-top:none;border-radius:0 0 var(--radius-lg) var(--radius-lg)":""}"><table>
+      <colgroup><col style="width:148px"><col><col style="width:94px"><col style="width:96px"><col style="width:96px"><col style="width:96px"></colgroup>
+      <tr><th>請求番号</th><th>キャスト名</th><th>出演日</th><th style="text-align:right">報酬額</th><th style="text-align:right">源泉税額</th><th style="text-align:right">手取り額</th></tr>
+      <tbody>${rows}</tbody>
+    </table></div>`);
+}
+
+// ───────────────────────────────────────────────────────
+//  フォーム
+// ───────────────────────────────────────────────────────
+// fromMonthKey: "YYYYMM" を渡すとその月末・翌月末をデフォルト日付に設定
+function openForm(no=null, fromMonthKey=null) {
+  editNo = no;
+  const inv = no ? invoices.find(i=>i.no===no) : null;
+  formItems = inv ? inv.items.map(it=>({...it})) : [{name:"",price:"",qty:1}];
+  formCasts = inv ? inv.castFees.map(c=>({...c})) : [];
+  // 出演キャスト名リスト（formCastsと連動）
+  formCastNames = formCasts.map(c=>c.name);
+  document.getElementById("form-title").textContent = no ? "請求書を編集" : "新規請求書作成";
+
+  // 日付デフォルト値を決定
+  const mkey = fromMonthKey || thisMonthKey();
+  const defaultDate = inv?.date || monthEndStr(mkey);
+  const defaultDue  = inv?.due  || nextMonthEndStr(mkey);
+
+  document.getElementById("form-body").innerHTML = buildForm(inv, defaultDate, defaultDue);
+  calcTotal();
+  document.getElementById("ov-form").classList.add("open");
+}
+
+function buildForm(inv, defaultDate, defaultDue) {
+  const inpStyle = `style="font-family:inherit;width:100%;padding:7px 10px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg);color:var(--text);font-size:13px"`;
+  // 出演キャスト名行
+  const castNamesHtml = formCastNames.length === 0
+    ? '<p style="font-size:12px;color:var(--text2)">キャストを追加してください</p>'
+    : formCastNames.map((name,i)=>`
+      <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center">
+        <input ${inpStyle} value="${esc(name)}" oninput="updateCastName(${i},this.value)" placeholder="山田花子" style="flex:1">
+        <button onclick="removeCastName(${i})" style="background:none;border:none;color:var(--text2);font-size:18px;cursor:pointer;padding:0;line-height:1;font-family:inherit;flex-shrink:0">×</button>
+      </div>`).join("");
+  const itemRows = formItems.map((it,i)=>`
+    <div style="display:grid;grid-template-columns:1fr 100px 70px 26px;gap:6px;margin-bottom:6px;align-items:center">
+      <input ${inpStyle} value="${esc(it.name)}" oninput="formItems[${i}].name=this.value" placeholder="出演料">
+      <input type="number" ${inpStyle} style="text-align:right;font-family:inherit;width:100%;padding:7px 10px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg);color:var(--text);font-size:13px" value="${it.price}" oninput="formItems[${i}].price=this.value;calcTotal()" placeholder="0">
+      <input type="number" ${inpStyle} style="text-align:right;font-family:inherit;width:100%;padding:7px 10px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg);color:var(--text);font-size:13px" value="${it.qty}" oninput="formItems[${i}].qty=this.value;calcTotal()" min="1">
+      <button onclick="removeItem(${i})" style="background:none;border:none;color:var(--text2);font-size:18px;cursor:pointer;padding:0;line-height:1;font-family:inherit">×</button>
+    </div>`).join("");
+  const castRows = formCasts.map((c,i)=>{
+    const w = c.fee ? wh(Number(c.fee)) : 0;
+    return `<div style="display:grid;grid-template-columns:1fr 110px 90px 26px;gap:6px;margin-bottom:6px;align-items:center">
+      <input ${inpStyle} value="${esc(c.name)}" oninput="formCasts[${i}].name=this.value" placeholder="山田花子">
+      <input type="number" ${inpStyle} style="text-align:right;font-family:inherit;width:100%;padding:7px 10px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg);color:var(--text);font-size:13px" value="${c.fee}" oninput="formCasts[${i}].fee=this.value;updWH(${i})" placeholder="0">
+      <span id="wh-${i}" style="text-align:right;font-size:12px;color:#A32D2D">${c.fee?fmt(w):"―"}</span>
+      <button onclick="removeCast(${i})" style="background:none;border:none;color:var(--text2);font-size:18px;cursor:pointer;padding:0;line-height:1;font-family:inherit">×</button>
+    </div>`;
+  }).join("");
+  return `
+    <div class="frow">
+      <div class="fg"><label class="flabel">クライアント名（宛名）</label><input ${inpStyle} id="f-client" value="${esc(inv?.client||"")}" placeholder="株式会社〇〇"></div>
+      <div class="fg"><label class="flabel">件名</label><input ${inpStyle} id="f-subject" value="${esc(inv?.subject||"")}" placeholder="〇〇CM出演料"></div>
+    </div>
+    <div class="frow">
+      <div class="fg"><label class="flabel">担当者</label><input ${inpStyle} id="f-staff" value="${esc(inv?.staff||"")}" placeholder="長沼・都平・アカーメレ等"></div>
+      <div class="fg"><label class="flabel">実施日</label><input type="date" ${inpStyle} id="f-edate" value="${inv?.eventDate||""}"></div>
+    </div>
+    <div class="frow">
+      <div class="fg"><label class="flabel">請求日</label><input type="date" ${inpStyle} id="f-date" value="${defaultDate||todayStr()}"></div>
+      <div class="fg"><label class="flabel">支払期日</label><input type="date" ${inpStyle} id="f-due" value="${defaultDue||""}"></div>
+    </div>
+    <div class="section-box">
+      <div class="section-hd">
+        <span>出演キャスト</span>
+        <button class="btn btn-sm" onclick="addCastName()"><i class="ti ti-plus"></i> キャスト追加</button>
+      </div>
+      <div style="font-size:11px;color:var(--text2);margin-bottom:6px">ここで追加したキャストが支払い原価欄に自動反映されます</div>
+      <div id="cast-names-wrap">${castNamesHtml}</div>
+    </div>
+    <div class="section-box">
+      <div class="section-hd"><span>請求項目</span><button class="btn btn-sm" onclick="addItem()"><i class="ti ti-plus"></i> 追加</button></div>
+      <div style="display:grid;grid-template-columns:1fr 100px 70px 26px;gap:6px;margin-bottom:4px">
+        <span class="col-hd">項目名</span><span class="col-hd" style="text-align:right">単価</span><span class="col-hd" style="text-align:right">数量</span><span></span>
+      </div>
+      <div id="items-wrap">${itemRows}</div>
+      <div class="total-row">
+        <span style="color:var(--text2)">小計 <strong id="sub-val">¥0</strong></span>
+        <span style="color:var(--text2)">消費税 <strong id="tax-val">¥0</strong></span>
+        <span style="color:var(--blue);font-weight:600;font-size:14px" id="tot-val">¥0</span>
+      </div>
+    </div>
+    <div class="section-box">
+      <div class="section-hd"><span>キャスト原価（支払い明細）</span></div>
+      <div style="font-size:11px;color:var(--text2);margin-bottom:6px">出演キャストに追加したキャスト名が自動で入ります。報酬額を入力してください。</div>
+      <div style="display:grid;grid-template-columns:1fr 110px 90px;gap:6px;margin-bottom:4px">
+        <span class="col-hd">キャスト名</span><span class="col-hd" style="text-align:right">報酬額</span><span class="col-hd" style="text-align:right">源泉税（自動）</span>
+      </div>
+      <div id="casts-wrap">${castRows}</div>
+      ${formCasts.length===0?'<p style="font-size:12px;color:var(--text2)">出演キャストを追加すると自動で反映されます</p>':""}
+    </div>
+    <div class="fg"><label class="flabel">備考</label><textarea ${inpStyle} style="font-family:inherit;width:100%;padding:7px 10px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg);color:var(--text);font-size:13px;resize:vertical;min-height:62px" id="f-note">${esc(inv?.note||"")}</textarea></div>`;
+}
+
+function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;") }
+function todayStr(){ return new Date().toISOString().slice(0,10) }
+function g(id){ return document.getElementById(id) }
+function v(id){ return (g(id)||{}).value||"" }
+
+// YYYYMM文字列からその月末日をYYYY-MM-DD形式で返す
+function monthEndStr(ym) {
+  const y = parseInt(ym.slice(0,4)), m = parseInt(ym.slice(4,6));
+  const last = new Date(y, m, 0); // 翌月0日＝当月末日
+  return last.getFullYear() + "-" + String(last.getMonth()+1).padStart(2,"0") + "-" + String(last.getDate()).padStart(2,"0");
+}
+// YYYYMM文字列の翌月末日をYYYY-MM-DD形式で返す
+function nextMonthEndStr(ym) {
+  const y = parseInt(ym.slice(0,4)), m = parseInt(ym.slice(4,6));
+  const next = m === 12 ? String(y+1)+"01" : String(y)+(String(m+1).padStart(2,"0"));
+  return monthEndStr(next);
+}
+// 今月のYYYYMM
+function thisMonthKey() {
+  const d = new Date();
+  return d.getFullYear() + String(d.getMonth()+1).padStart(2,"0");
+}
+
+function addItem(){
+  formItems.push({name:"",price:"",qty:1});
+  rebuildFormItems();calcTotal();
+}
+function removeItem(i){
+  formItems.splice(i,1);
+  if(!formItems.length) formItems.push({name:"",price:"",qty:1});
+  rebuildFormItems();calcTotal();
+}
+// 出演キャスト名の追加・更新・削除（原価と連動）
+function addCastName(){
+  formCastNames.push("");
+  formCasts.push({name:"",fee:""});
+  rebuildCastNames();
+  rebuildFormCasts();
+}
+function removeCastName(i){
+  formCastNames.splice(i,1);
+  formCasts.splice(i,1);
+  rebuildCastNames();
+  rebuildFormCasts();
+}
+function updateCastName(i, val){
+  formCastNames[i] = val;
+  if(formCasts[i]) {
+    formCasts[i].name = val;
+    // 原価欄のキャスト名テキストも更新
+    rebuildFormCasts();
+  }
+}
+function rebuildCastNames(){
+  const inpStyle = `style="font-family:inherit;width:100%;padding:7px 10px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg);color:var(--text);font-size:13px"`;
+  const wrap = g("cast-names-wrap");
+  if(!wrap) return;
+  if(formCastNames.length === 0){
+    wrap.innerHTML = '<p style="font-size:12px;color:var(--text2)">キャストを追加してください</p>';
+    return;
+  }
+  wrap.innerHTML = formCastNames.map((name,i)=>`
+    <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center">
+      <input ${inpStyle} value="${esc(name)}" oninput="updateCastName(${i},this.value)" placeholder="山田花子" style="flex:1">
+      <button onclick="removeCastName(${i})" style="background:none;border:none;color:var(--text2);font-size:18px;cursor:pointer;padding:0;line-height:1;font-family:inherit;flex-shrink:0">×</button>
+    </div>`).join("");
+}
+
+function addCast(){
+  formCasts.push({name:"",fee:""});
+  rebuildFormCasts();
+}
+function removeCast(i){
+  formCasts.splice(i,1);
+  rebuildFormCasts();
+}
+function rebuildFormItems(){
+  const inpStyle = `style="font-family:inherit;width:100%;padding:7px 10px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg);color:var(--text);font-size:13px"`;
+  g("items-wrap").innerHTML = formItems.map((it,i)=>`
+    <div style="display:grid;grid-template-columns:1fr 100px 70px 26px;gap:6px;margin-bottom:6px;align-items:center">
+      <input ${inpStyle} value="${esc(it.name)}" oninput="formItems[${i}].name=this.value" placeholder="出演料">
+      <input type="number" ${inpStyle} style="text-align:right;font-family:inherit;width:100%;padding:7px 10px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg);color:var(--text);font-size:13px" value="${it.price}" oninput="formItems[${i}].price=this.value;calcTotal()" placeholder="0">
+      <input type="number" ${inpStyle} style="text-align:right;font-family:inherit;width:100%;padding:7px 10px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg);color:var(--text);font-size:13px" value="${it.qty}" oninput="formItems[${i}].qty=this.value;calcTotal()" min="1">
+      <button onclick="removeItem(${i})" style="background:none;border:none;color:var(--text2);font-size:18px;cursor:pointer;padding:0;line-height:1;font-family:inherit">×</button>
+    </div>`).join("");
+}
+function rebuildFormCasts(){
+  const inpStyle = `style="font-family:inherit;width:100%;padding:7px 10px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg);color:var(--text);font-size:13px"`;
+  const wrap = g("casts-wrap");
+  if(!wrap) return;
+  if(formCasts.length === 0){
+    wrap.innerHTML = '<p style="font-size:12px;color:var(--text2)">出演キャストを追加すると自動で反映されます</p>';
+    return;
+  }
+  wrap.innerHTML = formCasts.map((c,i)=>{
+    const w = c.fee ? wh(Number(c.fee)) : 0;
+    return `<div style="display:grid;grid-template-columns:1fr 110px 90px;gap:6px;margin-bottom:6px;align-items:center">
+      <span style="font-size:13px;padding:7px 4px;color:var(--text)">${esc(c.name)||'―'}</span>
+      <input type="number" ${inpStyle} style="text-align:right;font-family:inherit;width:100%;padding:7px 10px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg);color:var(--text);font-size:13px" value="${c.fee}" oninput="formCasts[${i}].fee=this.value;updWH(${i})" placeholder="0">
+      <span id="wh-${i}" style="text-align:right;font-size:12px;color:#A32D2D">${c.fee?fmt(w):"―"}</span>
+    </div>`;
+  }).join("");
+}
+function calcTotal(){
+  let sub=0;
+  formItems.forEach(it=>sub+=(parseFloat(it.price)||0)*(parseFloat(it.qty)||1));
+  const tax=Math.round(sub*.1);
+  if(g("sub-val")){g("sub-val").textContent=fmt(sub);g("tax-val").textContent=fmt(tax);g("tot-val").textContent=fmt(sub+tax);}
+}
+function updWH(i){
+  const el=g("wh-"+i);
+  if(el) el.textContent=formCasts[i].fee?fmt(wh(Number(formCasts[i].fee))):"―";
+}
+
+async function submitInv(){
+  const client=v("f-client").trim(), subject=v("f-subject").trim();
+  if(!client){toast("クライアント名を入力してください","err");return;}
+  if(!subject){toast("件名を入力してください","err");return;}
+  const items=formItems.filter(it=>it.name||it.price);
+  if(!items.length){toast("請求項目を入力してください","err");return;}
+  let sub=0;items.forEach(it=>sub+=(parseFloat(it.price)||0)*(parseFloat(it.qty)||1));
+  const tax=Math.round(sub*.1);
+  const castFees=formCasts.filter(c=>c.name||c.fee).map(c=>({name:c.name,fee:Number(c.fee)||0}));
+  const inv=invoices.find(i=>i.no===editNo);
+  const data={
+    no: editNo||undefined, client, subject,
+    date:v("f-date"), due:v("f-due"), eventDate:v("f-edate"),
+    staff:v("f-staff"), cast:formCastNames.join("、"), note:v("f-note"),
+    items, sub, tax, total:sub+tax, castFees,
+    paid: inv?.paid||false, castPaid: inv?.castPaid||false
+  };
+  const btn=document.querySelector("#ov-form .btn-primary");
+  btn.disabled=true; btn.innerHTML='<div class="spinner" style="width:14px;height:14px;border-width:2px"></div> 保存中...';
+  try {
+    const r=await api("save",{data});
+    if(!r.ok) throw new Error(r.error);
+    toast(editNo?"請求書を更新しました":"請求書を作成しました");
+    closeOv("ov-form");
+    await loadData();
+  } catch(e){
+    toast("保存エラー："+e.message,"err");
+    btn.disabled=false; btn.innerHTML='<i class="ti ti-check"></i> 保存';
+  }
+}
+
+// ───────────────────────────────────────────────────────
+//  アクション
+// ───────────────────────────────────────────────────────
+async function doMarkPaid(no){
+  if(!confirm("入金を確認しますか？")) return;
+  try {
+    const r=await api("markPaid",{id:no,paid:true});
+    if(!r.ok) throw new Error(r.error);
+    toast("入金確認しました");
+    await loadData();
+  } catch(e){ toast("エラー："+e.message,"err"); }
+}
+
+async function doUnmarkPaid(no){
+  if(!confirm("入金済みを「未入金」に戻しますか？")) return;
+  try {
+    const r = await api("unmarkPaid", { id: no });
+    if(!r.ok) throw new Error(r.error);
+    toast("未入金に戻しました");
+    await loadData();
+  } catch(e){ toast("エラー："+e.message,"err"); }
+}
+
+async function doDelete(no){
+  if(!confirm("この請求書を削除しますか？")) return;
+  try {
+    const r=await api("delete",{id:no});
+    if(!r.ok) throw new Error(r.error);
+    toast("削除しました","err");
+    await loadData();
+  } catch(e){ toast("エラー："+e.message,"err"); }
+}
+
+function fmtDate(s){
+  if(!s) return "―";
+  const d = new Date(s);
+  if(isNaN(d)) return s;
+  return d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日";
+}
+
+function openPreview(no){
+  const inv=invoices.find(i=>i.no===no);
+  if(!inv) return;
+  g("preview-ttl").textContent="請求書プレビュー — "+inv.no;
+
+  const itemRows = inv.items.map(it=>`
+    <tr>
+      <td style="padding:4px 8px;border:0.5px solid #aaa;font-size:11px">　${it.name}</td>
+      <td style="padding:4px 8px;border:0.5px solid #aaa;text-align:right;font-size:11px">${Math.round(it.price).toLocaleString('ja-JP')}</td>
+      <td style="padding:4px 8px;border:0.5px solid #aaa;text-align:center;font-size:11px">${it.qty}</td>
+      <td style="padding:4px 8px;border:0.5px solid #aaa;text-align:center;font-size:11px">式</td>
+      <td style="padding:4px 8px;border:0.5px solid #aaa;text-align:right;font-size:11px">${Math.round(it.price*it.qty).toLocaleString('ja-JP')}</td>
+      <td style="padding:4px 8px;border:0.5px solid #aaa;font-size:11px"></td>
+    </tr>`).join("");
+
+  const emptyCount = Math.max(0, 8 - inv.items.length - 1);
+  const emptyRows = Array(emptyCount).fill(
+    `<tr>
+      <td style="padding:4px 8px;border:0.5px solid #aaa;font-size:11px">&nbsp;</td>
+      <td style="padding:4px 8px;border:0.5px solid #aaa"></td>
+      <td style="padding:4px 8px;border:0.5px solid #aaa"></td>
+      <td style="padding:4px 8px;border:0.5px solid #aaa"></td>
+      <td style="padding:4px 8px;border:0.5px solid #aaa"></td>
+      <td style="padding:4px 8px;border:0.5px solid #aaa"></td>
+    </tr>`).join("");
+
+  g("preview-body").innerHTML=`<div class="preview-box" style="font-size:12px;line-height:1.5;color:#1a1a18;padding:22px 26px">
+
+    <!-- 御請求書：中央・最上部 -->
+    <div style="text-align:center;font-size:20px;font-weight:700;letter-spacing:10px;text-decoration:underline;text-underline-offset:4px;margin-bottom:16px">御 請 求 書</div>
+
+    <!-- 2カラム：左＝宛名エリア　右＝会社情報 -->
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
+
+      <!-- 左：宛名・件名・金額サマリー -->
+      <div style="flex:1;min-width:0;padding-right:16px">
+        <div style="margin-bottom:10px">
+          <span style="font-size:13px;font-weight:700">${inv.client}</span>
+          <span style="font-size:13px;margin-left:8px">御中</span>
+        </div>
+        <table style="border-collapse:collapse;font-size:11px;width:auto">
+          <tr>
+            <td style="padding:3px 6px;width:90px">件&nbsp;&nbsp;&nbsp;名</td>
+            <td style="padding:3px 6px">：</td>
+            <td style="padding:3px 6px;font-weight:600">${inv.subject}</td>
+          </tr>
+          <tr style="border-top:0.5px solid #ccc">
+            <td style="padding:3px 6px">御請求金額</td>
+            <td style="padding:3px 6px">：</td>
+            <td style="padding:3px 6px;font-size:14px;font-weight:700;white-space:nowrap">¥${Math.round(inv.sub).toLocaleString('ja-JP')}</td>
+          </tr>
+          <tr style="border-top:0.5px solid #ccc">
+            <td style="padding:3px 6px">消費税額（10%）</td>
+            <td style="padding:3px 6px">：</td>
+            <td style="padding:3px 6px;font-size:14px;font-weight:700;white-space:nowrap">¥${Math.round(inv.tax).toLocaleString('ja-JP')}</td>
+          </tr>
+          <tr style="border-top:0.5px solid #ccc">
+            <td style="padding:3px 6px">御請求合計金額</td>
+            <td style="padding:3px 6px">：</td>
+            <td style="padding:3px 6px;font-size:16px;font-weight:700;white-space:nowrap">¥${Math.round(inv.total).toLocaleString('ja-JP')}</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- 右：日付・登録番号・ロゴ・社名・住所・社判・支払期日 -->
+      <div style="min-width:260px;max-width:260px;text-align:right;overflow:visible">
+        <div style="font-size:11px;margin-bottom:2px">${fmtDate(inv.date)}</div>
+        <div style="font-size:10px;color:#444;margin-bottom:10px">登録番号：T1011001110439</div>
+        <img src="data:image/png;base64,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" style="height:24px;object-fit:contain;display:block;margin:0 0 6px auto" alt="NAVYロゴ">
+        <div style="display:flex;align-items:flex-start;justify-content:flex-end;gap:6px;margin-bottom:8px">
+          <div style="text-align:left;font-size:10px;line-height:1.8;color:#333">
+            <strong style="font-size:11px;display:block">株式会社NAVY</strong>
+            〒150-0041<br>
+            東京都渋谷区神南1-14-7<br>
+            ワイズ神南ビル2階<br>
+            TEL：03-6883-2525
+          </div>
+          <img src="data:image/png;base64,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" style="width:60px;height:60px;object-fit:contain;background:#fff;flex-shrink:0;padding:2px;border-radius:50%;box-sizing:border-box" alt="社判">
+        </div>
+        <!-- 支払期日：右寄せ小テーブル -->
+        <table style="border-collapse:collapse;margin-left:auto">
+          <tr>
+            <td style="border:1px solid #888;padding:2px 6px;background:#e0e0e0;font-weight:700;font-size:9px;white-space:nowrap">お支払い期日</td>
+            <td style="border:1px solid #888;border-left:none;padding:2px 8px;font-weight:700;font-size:9px;white-space:nowrap">${fmtDate(inv.due)}</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div style="font-size:11px;margin-bottom:6px">下記の通り、ご請求申し上げます。</div>
+
+    <!-- 明細テーブル -->
+    <table style="width:100%;border-collapse:collapse;font-size:11px">
+      <colgroup>
+        <col style="width:auto">
+        <col style="width:72px">
+        <col style="width:48px">
+        <col style="width:48px">
+        <col style="width:80px">
+        <col style="width:72px">
+      </colgroup>
+      <thead>
+        <tr style="background:#777;color:#fff">
+          <th style="padding:5px 8px;border:0.5px solid #666;text-align:center;font-weight:600;font-size:11px">適用</th>
+          <th style="padding:5px 8px;border:0.5px solid #666;text-align:center;font-weight:600;font-size:11px">単価</th>
+          <th style="padding:5px 8px;border:0.5px solid #666;text-align:center;font-weight:600;font-size:11px">数量</th>
+          <th style="padding:5px 8px;border:0.5px solid #666;text-align:center;font-weight:600;font-size:11px">（単位）</th>
+          <th style="padding:5px 8px;border:0.5px solid #666;text-align:center;font-weight:600;font-size:11px">金額</th>
+          <th style="padding:5px 8px;border:0.5px solid #666;text-align:center;font-weight:600;font-size:11px">備考</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- 空行1 -->
+        <tr><td colspan="6" style="padding:4px 8px;border:0.5px solid #aaa">&nbsp;</td></tr>
+        <!-- ■出演費 -->
+        <tr style="background:#d0d0d0">
+          <td colspan="6" style="padding:4px 8px;border:0.5px solid #aaa;font-weight:700;font-size:11px">■出演費</td>
+        </tr>
+        <!-- 出演者名行（実施日含む） -->
+        <tr>
+          <td colspan="6" style="padding:4px 8px;border:0.5px solid #aaa;font-size:11px">${inv.cast||''}${inv.eventDate ? '　　'+fmtDate(inv.eventDate)+'実施' : ''}</td>
+        </tr>
+        <!-- 請求項目 -->
+        ${itemRows}
+        ${emptyRows}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3" style="border:none;padding:0"></td>
+          <td colspan="2" style="padding:4px 8px;border:0.5px solid #aaa;text-align:right;font-weight:700;font-size:11px">小計</td>
+          <td style="padding:4px 8px;border:0.5px solid #aaa;text-align:right;font-size:11px">${Math.round(inv.sub).toLocaleString('ja-JP')}</td>
+        </tr>
+        <tr>
+          <td colspan="3" style="border:none;padding:0"></td>
+          <td colspan="2" style="padding:4px 8px;border:0.5px solid #aaa;text-align:right;font-weight:700;font-size:11px">消費税（10%）</td>
+          <td style="padding:4px 8px;border:0.5px solid #aaa;text-align:right;font-size:11px">${Math.round(inv.tax).toLocaleString('ja-JP')}</td>
+        </tr>
+        <tr>
+          <td colspan="3" style="border:none;padding:0"></td>
+          <td colspan="2" style="padding:5px 8px;border:1px solid #555;text-align:right;font-weight:700;font-size:11px">総合計金額</td>
+          <td style="padding:5px 8px;border:1px solid #555;text-align:right;font-weight:700;font-size:11px">¥${Math.round(inv.total).toLocaleString('ja-JP')}</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    ${inv.note ? `<div style="margin-top:8px;font-size:10px;color:#444">備考：${inv.note}</div>` : ""}
+
+    <!-- 振込先 -->
+    <div style="margin-top:14px;font-size:11px;color:#333;line-height:1.9">
+      お振込先　：三菱UFJ銀行　青山支店　普通　0344358<br>
+      名義　　　：カ）ネイビー
+    </div>
+    <div style="text-align:right;font-size:11px;color:#555;margin-top:10px">以上、宜しくお願い致します。</div>
+
+  </div>`;
+  // プレビューフッターにDrive保存ボタンを追加
+  const driveUrl = inv.invoiceDriveUrl || "";
+  g("preview-ft").innerHTML = `
+    <button class="btn" onclick="closeOv('ov-preview')">閉じる</button>
+    <button class="btn btn-primary" onclick="doSaveInvoicePdf('${no}')"><i class="ti ti-brand-google-drive"></i> Driveに保存</button>
+    ${driveUrl ? `<a href="${driveUrl}" target="_blank" class="btn"><i class="ti ti-external-link"></i> Drive確認</a>` : ""}
+  `;
+  g("ov-preview").classList.add("open");
+}
+
+function openCast(no){
+  const inv=invoices.find(i=>i.no===no);
+  if(!inv) return;
+  const hd=`<div style="margin-bottom:12px;padding:10px 12px;background:var(--bg2);border-radius:var(--radius);font-size:13px">
+    <strong>${inv.no}</strong>　${inv.subject}<br>
+    <span style="color:var(--text2);font-size:12px">${inv.client}　実施日：${inv.eventDate||"―"}</span>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 96px 96px 96px;gap:8px;margin-bottom:4px">
+    ${["キャスト名","報酬額","源泉税額","手取り額"].map((h,i)=>`<span class="col-hd" style="${i>0?"text-align:right":""}">${h}</span>`).join("")}
+  </div>`;
+  const castRows=inv.castFees.map(c=>`<div class="cast-grid">
+    <span>${c.name}</span>
+    <span style="text-align:right">${fmt(c.fee)}</span>
+    <span style="text-align:right;color:#A32D2D">${fmt(c.wh)}</span>
+    <span style="text-align:right;font-weight:600">${fmt(c.fee-c.wh)}</span>
+  </div>`).join("");
+  const totFee=inv.castFees.reduce((a,c)=>a+c.fee,0);
+  const totWH=inv.castFees.reduce((a,c)=>a+c.wh,0);
+  const footer=`<div style="display:flex;justify-content:flex-end;gap:20px;padding-top:10px;border-top:0.5px solid var(--border);font-size:13px">
+    <span style="color:var(--text2)">報酬計：<strong style="color:var(--text)">${fmt(totFee)}</strong></span>
+    <span style="color:#A32D2D">源泉計：<strong>${fmt(totWH)}</strong></span>
+    <span style="font-weight:600">手取り計：${fmt(totFee-totWH)}</span>
+  </div>`;
+  g("cast-body").innerHTML=hd+(inv.castFees.length?castRows+footer:'<p style="font-size:13px;color:var(--text2)">キャスト情報が登録されていません</p>');
+  if(inv.castPaid) g("cast-body").innerHTML+='<div style="text-align:center;margin-top:12px"><span class="badge b-ok" style="padding:5px 16px">支払済み</span></div>';
+  const hasDriveUrl = inv.paymentDriveUrl;
+  g("cast-ft").innerHTML=`<button class="btn" onclick="closeOv('ov-cast')">閉じる</button>`
+    +(!inv.castPaid&&inv.castFees.length?`<button class="btn btn-primary" onclick="doCastPaid('${no}')"><i class="ti ti-check"></i> 支払い完了にする</button>`:"")
+    +(inv.castPaid&&inv.castFees.length?`<button class="btn" onclick="doSavePaymentPdf('${no}')"><i class="ti ti-brand-google-drive"></i> Driveに保存</button>`:"")
+    +(hasDriveUrl?`<a href="${inv.paymentDriveUrl}" target="_blank" class="btn"><i class="ti ti-external-link"></i> Drive確認</a>`:"");
+  g("ov-cast").classList.add("open");
+}
+
+async function doCastPaid(no){
+  try {
+    const r=await api("markCastPaid",{id:no});
+    if(!r.ok) throw new Error(r.error);
+    toast("キャスト支払いを完了しました");
+    closeOv("ov-cast");
+    await loadData();
+  } catch(e){ toast("エラー："+e.message,"err"); }
+}
+
+// ── 請求書HTMLを取得してDriveにPDF保存 ──────────────────────
+async function doSaveInvoicePdf(no) {
+  const inv = invoices.find(i=>i.no===no);
+  if (!inv) return;
+
+  // プレビューHTMLを生成（openPreviewと同じ内容）
+  openPreview(no);
+  await new Promise(r => setTimeout(r, 200)); // DOM反映待ち
+  const html = buildPrintableHtml(g("preview-body").innerHTML, inv.client + " 御中 " + inv.subject);
+  closeOv("ov-preview");
+
+  toast("Driveに保存中...");
+  try {
+    const r = await api("saveInvoicePdf", { id: no, html });
+    if (!r.ok) throw new Error(r.error);
+    // ローカルのinvoicesにURLを反映
+    inv.invoiceDriveUrl = r.url;
+    toast("請求書をDriveに保存しました");
+    renderTab(currentTab);
+  } catch(e) { toast("保存エラー：" + e.message, "err"); }
+}
+
+// ── 支払明細をキャストごとに個別PDFでDrive保存 ─────────────
+async function doSavePaymentPdf(no) {
+  const inv = invoices.find(i=>i.no===no);
+  if (!inv) return;
+  if (!inv.paid) { toast("入金確認済みの案件のみ保存できます", "err"); return; }
+  if (!inv.castFees.length) { toast("キャスト情報がありません", "err"); return; }
+
+  toast("Driveに保存中... (0/" + inv.castFees.length + ")");
+  const urls = [];
+  for (let idx = 0; idx < inv.castFees.length; idx++) {
+    const cast = inv.castFees[idx];
+    const html = buildSingleCastPaymentHtml(inv, cast);
+    try {
+      const r = await api("savePaymentPdf", { id: no, html, castName: cast.name });
+      if (!r.ok) throw new Error(r.error);
+      urls.push(r.url);
+      toast(`Driveに保存中... (${idx+1}/${inv.castFees.length})`);
+    } catch(e) {
+      toast("保存エラー（" + cast.name + "）：" + e.message, "err");
+      return;
+    }
+  }
+  inv.paymentDriveUrl = urls[0] || "";
+  toast(inv.castFees.length + "件の支払明細をDriveに保存しました");
+  closeOv("ov-cast");
+  renderTab(currentTab);
+}
+
+// ── PDF化用のラッパーHTML生成 ────────────────────────────────
+function buildPrintableHtml(bodyInner, title) {
+  return `<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+  <title>${title}</title>
+  <style>
+    body{font-family:'Hiragino Kaku Gothic Pro','Meiryo',sans-serif;font-size:11px;color:#1a1a18;margin:20px;background:#fff}
+    table{border-collapse:collapse}
+    *{box-sizing:border-box}
+  </style>
+  </head><body>${bodyInner}</body></html>`;
+}
+
+// ── 支払明細HTML生成 ─────────────────────────────────────────
+function buildPaymentHtml(inv) {
+  const wh = fee => fee > 1000000 ? Math.floor(fee * 0.2042) : Math.floor(fee * 0.1021);
+  const fmtN = n => "¥" + Math.round(n).toLocaleString("ja-JP");
+  const totFee = inv.castFees.reduce((a,c)=>a+c.fee,0);
+  const totWH  = inv.castFees.reduce((a,c)=>a+c.wh,0);
+  const rows = inv.castFees.map(c=>`
+    <tr>
+      <td style="padding:6px 10px;border:0.5px solid #bbb">${c.name}</td>
+      <td style="padding:6px 10px;border:0.5px solid #bbb;text-align:right">${fmtN(c.fee)}</td>
+      <td style="padding:6px 10px;border:0.5px solid #bbb;text-align:right;color:#a32d2d">${fmtN(c.wh)}</td>
+      <td style="padding:6px 10px;border:0.5px solid #bbb;text-align:right;font-weight:bold">${fmtN(c.fee-c.wh)}</td>
+    </tr>`).join("");
+
+  const body = `
+    <h2 style="font-size:18px;font-weight:bold;letter-spacing:4px;margin-bottom:16px;text-align:center">支　払　明　細</h2>
+    <table style="width:100%;font-size:11px;margin-bottom:6px">
+      <tr><td style="width:80px;color:#555">請求番号</td><td style="font-weight:bold">${inv.no}</td></tr>
+      <tr><td style="color:#555">クライアント</td><td>${inv.client}</td></tr>
+      <tr><td style="color:#555">件名</td><td>${inv.subject}</td></tr>
+      <tr><td style="color:#555">実施日</td><td>${inv.eventDate||"―"}</td></tr>
+    </table>
+    <table style="width:100%;border-collapse:collapse;font-size:11px;margin-top:12px">
+      <thead>
+        <tr style="background:#333;color:#fff">
+          <th style="padding:6px 10px;text-align:left">キャスト名</th>
+          <th style="padding:6px 10px;text-align:right">報酬額</th>
+          <th style="padding:6px 10px;text-align:right">源泉税額</th>
+          <th style="padding:6px 10px;text-align:right">手取り額</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+      <tfoot>
+        <tr style="background:#f5f5f5;font-weight:bold">
+          <td style="padding:6px 10px;border:0.5px solid #bbb">合計</td>
+          <td style="padding:6px 10px;border:0.5px solid #bbb;text-align:right">${fmtN(totFee)}</td>
+          <td style="padding:6px 10px;border:0.5px solid #bbb;text-align:right;color:#a32d2d">${fmtN(totWH)}</td>
+          <td style="padding:6px 10px;border:0.5px solid #bbb;text-align:right">${fmtN(totFee-totWH)}</td>
+        </tr>
+      </tfoot>
+    </table>
+    <p style="font-size:10px;color:#888;margin-top:16px;text-align:right">出力日：${new Date().toLocaleDateString("ja-JP")}</p>`;
+
+  return buildPrintableHtml(body, inv.no + "_支払明細");
+}
+
+// ── キャスト1人分の支払明細HTML ──────────────────────────────
+function buildSingleCastPaymentHtml(inv, cast) {
+  const fmtN = n => "¥" + Math.round(n).toLocaleString("ja-JP");
+  const body = `
+    <div style="text-align:center;font-size:20px;font-weight:bold;letter-spacing:6px;margin-bottom:20px;border-bottom:2px solid #1a1a18;padding-bottom:10px">
+      支　払　明　細
+    </div>
+    <table style="width:100%;font-size:12px;margin-bottom:16px;border-collapse:collapse">
+      <tr><td style="width:100px;color:#555;padding:4px 0">請求番号</td><td style="font-weight:bold;padding:4px 0">${inv.no}</td></tr>
+      <tr><td style="color:#555;padding:4px 0">クライアント</td><td style="padding:4px 0">${inv.client}</td></tr>
+      <tr><td style="color:#555;padding:4px 0">件名</td><td style="padding:4px 0">${inv.subject}</td></tr>
+      <tr><td style="color:#555;padding:4px 0">実施日</td><td style="padding:4px 0">${inv.eventDate ? fmtDate(inv.eventDate) : "―"}</td></tr>
+    </table>
+    <div style="background:#f5f5f5;border:1px solid #ddd;border-radius:6px;padding:14px 18px;margin-bottom:16px">
+      <div style="font-size:13px;font-weight:bold;margin-bottom:10px;color:#1a1a18">${cast.name}　様</div>
+      <table style="width:100%;font-size:12px;border-collapse:collapse">
+        <tr style="border-bottom:1px solid #ddd">
+          <td style="padding:6px 0;color:#555">報酬額</td>
+          <td style="text-align:right;padding:6px 0;font-weight:bold">${fmtN(cast.fee)}</td>
+        </tr>
+        <tr style="border-bottom:1px solid #ddd">
+          <td style="padding:6px 0;color:#555">源泉徴収税額（${cast.fee > 1000000 ? "20.42%" : "10.21%"}）</td>
+          <td style="text-align:right;padding:6px 0;color:#a32d2d">${fmtN(cast.wh)}</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 0;font-weight:bold;font-size:14px">お支払い金額（手取り）</td>
+          <td style="text-align:right;padding:8px 0;font-weight:bold;font-size:16px">${fmtN(cast.fee - cast.wh)}</td>
+        </tr>
+      </table>
+    </div>
+    <div style="font-size:11px;color:#444;line-height:2;margin-top:16px">
+      お振込先：三菱UFJ銀行　青山支店　普通　0344358<br>
+      名義：カ）ネイビー
+    </div>
+    <p style="font-size:10px;color:#888;margin-top:16px;text-align:right">発行日：${new Date().toLocaleDateString("ja-JP")}</p>`;
+  return buildPrintableHtml(body, inv.no + "_支払明細_" + cast.name);
+}
+
+function exportCSV(monthKey){
+  // 対象絞り込み
+  const target = invoices.filter(i=>i.castPaid).filter(i => !monthKey || monthKey==="all" || invMonthKey(i)===monthKey);
+  const all=[];
+  target.forEach(inv=>inv.castFees.forEach(c=>all.push([inv.no, inv.client, c.name, inv.eventDate||"", c.fee, c.wh, c.fee-c.wh])));
+  if(!all.length){toast("出力データがありません","err");return;}
+  const csv=[["請求番号","クライアント","キャスト名","出演日","報酬額","源泉税額","手取り額"],...all].map(r=>r.join(",")).join("\n");
+  const a=document.createElement("a");
+  // ファイル名に月を含める
+  const label = (!monthKey||monthKey==="all") ? "全期間" : monthKey.slice(0,4)+"年"+parseInt(monthKey.slice(4,6))+"月";
+  a.href=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"}));
+  a.download=`支払明細一覧_${label}.csv`;a.click();
+  toast("CSVを出力しました");
+}
+
+// ───────────────────────────────────────────────────────
+//  ユーティリティ
+// ───────────────────────────────────────────────────────
+function closeOv(id){ g(id).classList.remove("open") }
+function statCard(l,v,c){ return `<div class="stat"><div class="stat-label">${l}</div><div class="stat-val" style="color:${c}">${v}</div></div>` }
+function emptyRow(n,msg="データがありません"){ return `<tr><td colspan="${n}" style="text-align:center;color:var(--text2);padding:24px">${msg}</td></tr>` }
+function toast(msg,type="ok"){
+  const el=g("toast");
+  el.textContent=msg; el.className=`toast show ${type}`;
+  setTimeout(()=>el.classList.remove("show"),2800);
+}
+
+init();
+</script>
+</body>
+</html>
