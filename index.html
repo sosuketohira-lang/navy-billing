@@ -256,9 +256,13 @@ async function api(action, data={}) {
   const url = GAS_URL + "?action=" + action;
   // Object.assignで明示的にマージ（falseなどfalsyな値も正しく含まれる）
   const payload = Object.assign({ action }, data);
+  // Content-Type: application/json だとCORSプリフライト(OPTIONS)が発生し、
+  // Apps ScriptのWebアプリが対応していないため「Failed to fetch」になる。
+  // text/plain はCORSセーフなヘッダーなのでプリフライトを回避できる。
+  // サーバー側(Code.gs)はContent-Typeに関わらずJSON.parseを試みるようになっている。
   const res = await fetch(url, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify(payload)
   });
   return res.json();
